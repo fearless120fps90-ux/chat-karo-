@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: chat-karo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: false
+      - key: MAX_MESSAGE_LENGTH
+        value: 500
+      - key: MAX_USERNAME_LENGTH
+        value: 20
+      - key: RATE_LIMIT
+        value: 100
+      - key: PORT
+        value: 80
